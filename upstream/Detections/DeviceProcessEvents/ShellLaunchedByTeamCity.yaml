@@ -1,0 +1,51 @@
+id: 27d04b98-80fc-59c1-b9ce-38a607d469e0
+name: Shell launched by a TeamCity process
+description: Identifies a shell started directly by a Java process whose command line contains the term
+  TeamCity. Legitimate TeamCity build agents that run shell build steps will also match; review expected
+  build steps before escalating. A match alone does not establish exploitation.
+severity: Low
+requiredDataConnectors:
+- connectorId: MicrosoftThreatProtection
+  dataTypes:
+  - DeviceProcessEvents
+queryFrequency: 1h
+queryPeriod: 1h
+triggerOperator: gt
+triggerThreshold: 0
+tactics:
+- Execution
+relevantTechniques:
+- T1059.001
+- T1059.003
+- T1059.004
+query: |-
+  DeviceProcessEvents
+  | where Timestamp > ago(1h)
+  | where InitiatingProcessFileName in~ ("java.exe", "java")
+  | where InitiatingProcessCommandLine has "TeamCity"
+  | where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe", "bash.exe", "sh.exe", "bash", "sh")
+  | project DeviceId, ReportId, Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, ProcessId = tostring(ProcessId)
+kind: Scheduled
+entityMappings:
+- entityType: Host
+  fieldMappings:
+  - identifier: FullName
+    columnName: DeviceName
+- entityType: Process
+  fieldMappings:
+  - identifier: CommandLine
+    columnName: ProcessCommandLine
+  - identifier: ProcessId
+    columnName: ProcessId
+status: InPreview
+metadata:
+  source:
+    kind: Community
+  author:
+    name: AInventor
+  support:
+    tier: Community
+  categories:
+    domains:
+    - Security
+version: 1.0.0

@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "2026-12-12-cve-2026-147577",
+    "status": "pass",
+    "reason": "hunt positive=1, Sentinel/XDR positive=1, hunt benign=0, Sentinel/XDR benign=0"
+  },
+  {
+    "rule": "2026-12-14-cve-2026-140097",
+    "status": "pass",
+    "reason": "hunt positive=1, Sentinel/XDR positive=1, hunt benign=0, Sentinel/XDR benign=0"
+  },
+  {
+    "rule": "2026-12-15-cve-2026-136858",
+    "status": "pass",
+    "reason": "hunt positive=1, Sentinel/XDR positive=1, hunt benign=0, Sentinel/XDR benign=0"
+  },
+  {
+    "rule": "2026-12-16-cve-2026-105519",
+    "status": "pass",
+    "reason": "hunt positive=1, Sentinel/XDR positive=1, hunt benign=0, Sentinel/XDR benign=0"
+  },
+  {
+    "rule": "2026-12-17-cve-2026-52910",
+    "status": "pass",
+    "reason": "hunt positive=1, Sentinel/XDR positive=1, hunt benign=0, Sentinel/XDR benign=0"
+  },
+  {
+    "rule": "2026-12-18-cve-2026-142748",
+    "status": "pass",
+    "reason": "hunt positive=1, Sentinel/XDR positive=1, hunt benign=0, Sentinel/XDR benign=0"
+  },
+  {
+    "rule": "2026-12-24-cve-2026-131914",
+    "status": "pass",
+    "reason": "hunt positive=2, Sentinel/XDR positive=2, hunt benign=0, Sentinel/XDR benign=0"
+  },
+  {
+    "rule": "2026-12-25-cve-2026-114713",
+    "status": "pass",
+    "reason": "hunt positive=4, Sentinel/XDR positive=4, hunt benign=0, Sentinel/XDR benign=0"
+  }
+]
